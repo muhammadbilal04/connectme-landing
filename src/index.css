@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #0a0505;
+  }
+  body {
+    @apply bg-ink font-sans text-white antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/*
+ * The Figma design is drawn on a 1920px wide canvas. From 1024px up we keep
+ * the exact desktop layout and scale it proportionally (--z is set in App.tsx),
+ * so every size, gap and position matches the design 1:1 at 1920px.
+ */
+@media (min-width: 1024px) {
+  .design-canvas {
+    zoom: var(--z, 1);
+  }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    background-image: linear-gradient(180deg, #fa4747 0%, #b3282a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-casual {
+    background-image: linear-gradient(180deg, #e7a200 0%, #b66100 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-hookup {
+    background-image: linear-gradient(180deg, #c800ff 0%, #2200a8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Above 1600px viewport the canvas is wider than the 1920px map image:
+   fade its left/right edges so no hard seam shows. */
+@media (min-width: 1601px) {
+  .hero-map {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 240px, #000 calc(100% - 240px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 240px, #000 calc(100% - 240px), transparent);
+  }
+}
