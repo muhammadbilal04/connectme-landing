@@ -1,5 +1,6 @@
 import FeatureItem from '../components/FeatureItem'
 import { icons } from '../assets/icons'
+import { reveal } from '../lib/reveal'
 
 const others = [
   'Infinite superficial swipe decks',
@@ -20,7 +21,7 @@ const ours = [
 function Column({ title, children, dim }: { title: string; children: React.ReactNode; dim?: boolean }) {
   return (
     <div className={`flex flex-1 flex-col gap-6 lg:gap-[30px] ${dim ? 'opacity-60' : ''}`}>
-      <h2 className="text-[40px] font-[860] leading-[1.2] sm:text-[64px]">{title}</h2>
+      <h2 {...reveal()} className="text-[40px] font-[860] leading-[1.2] sm:text-[64px]">{title}</h2>
       <ul className="flex flex-col gap-5 lg:gap-[30px]">{children}</ul>
     </div>
   )
@@ -28,18 +29,18 @@ function Column({ title, children, dim }: { title: string; children: React.React
 
 export default function Comparison() {
   return (
-    <section className="bg-maroon">
+    <section id="why" className="bg-maroon">
       <div className="mx-auto flex max-w-[1920px] flex-col gap-14 px-5 py-20 sm:px-8 lg:flex-row lg:gap-[60px] lg:px-[160px] lg:py-[200px]">
         <Column title="Others" dim>
-          {others.map((t) => (
-            <FeatureItem key={t} icon={icons.xCircle}>
+          {others.map((t, i) => (
+            <FeatureItem key={t} icon={icons.xCircle} {...reveal('left', 100 + i * 90)}>
               {t}
             </FeatureItem>
           ))}
         </Column>
         <Column title="Connect Me">
-          {ours.map((o) => (
-            <FeatureItem key={o.text} icon={o.icon}>
+          {ours.map((o, i) => (
+            <FeatureItem key={o.text} icon={o.icon} {...reveal('right', 100 + i * 90)}>
               {o.text}
             </FeatureItem>
           ))}

@@ -40,9 +40,29 @@ function useSmoothScroll() {
   }, [])
 }
 
+/** Adds `.is-in` to every [data-reveal] element the first time it scrolls into view. */
+function useReveal() {
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in')
+            io.unobserve(e.target)
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    )
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+}
+
 export default function App() {
   useDesignScale()
   useSmoothScroll()
+  useReveal()
 
   return (
     <div className="design-canvas">

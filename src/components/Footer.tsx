@@ -1,7 +1,14 @@
 import Logo from './Logo'
 import { icons } from '../assets/icons'
+import { sectionLinks } from './nav'
+import { reveal } from '../lib/reveal'
 
-const links = ['Waitlist Perks', 'Why Connect Me', 'Features', 'Safety']
+const links = [
+  { label: 'Waitlist Perks', href: sectionLinks.perks },
+  { label: 'Why Connect Me', href: sectionLinks.why },
+  { label: 'Features', href: sectionLinks.features },
+  { label: 'Safety', href: sectionLinks.safety },
+]
 const legal = ['Privacy Policy', 'Terms of Service', 'Cookie Settings']
 const socials = [
   { name: 'Facebook', icon: icons.socialFacebook },
@@ -12,13 +19,13 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="bg-ink">
-      <div className="mx-auto max-w-[1920px] px-5 pb-10 pt-14 sm:px-8 lg:px-[160px] lg:pb-[60px] lg:pt-[80px]">
+      <div {...reveal()} className="mx-auto max-w-[1920px] px-5 pb-10 pt-14 sm:px-8 lg:px-[160px] lg:pb-[60px] lg:pt-[80px]">
         <div className="flex flex-col items-center gap-8 lg:flex-row lg:justify-between lg:gap-0">
           <Logo className="h-10 lg:h-[54.43px]" />
           <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3 lg:gap-[80px]">
             {links.map((l) => (
-              <a key={l} href="#" className="text-base leading-[1.2] text-white transition-colors hover:text-accent lg:text-[20px]">
-                {l}
+              <a key={l.label} href={l.href} className="text-base leading-[1.2] text-white transition-colors hover:text-accent lg:text-[20px]">
+                {l.label}
               </a>
             ))}
           </nav>

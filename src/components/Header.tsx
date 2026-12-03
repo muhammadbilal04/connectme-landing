@@ -1,21 +1,32 @@
 import { useState } from 'react'
 import Logo from './Logo'
 import JoinButton from './JoinButton'
+import { sectionLinks } from './nav'
+import { reveal } from '../lib/reveal'
 
-export const navLinks = ['Waitlist Perks', 'Why ConnectMe', 'Features', 'Safety']
+const navLinks = [
+  { label: 'Waitlist Perks', href: sectionLinks.perks },
+  { label: 'Why ConnectMe', href: sectionLinks.why },
+  { label: 'Features', href: sectionLinks.features },
+  { label: 'Safety', href: sectionLinks.safety },
+]
 
 export default function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="absolute inset-x-0 top-0 z-30">
+    <header className="absolute inset-x-0 top-0 z-30" {...reveal('down')}>
       <div className="mx-auto flex max-w-[1920px] items-center justify-between bg-black/[0.01] px-5 pb-4 pt-4 backdrop-blur-0 sm:px-8 lg:px-[160px] lg:pb-10 lg:pt-5">
         <Logo className="h-10 lg:h-[54px]" />
 
         <nav className="hidden items-center gap-[80px] lg:flex">
           {navLinks.map((l) => (
-            <a key={l} href="#" className="text-[20px] leading-[1.2] text-white transition-colors hover:text-accent">
-              {l}
+            <a
+              key={l.label}
+              href={l.href}
+              className="relative text-[20px] leading-[1.2] text-white transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 hover:text-accent hover:after:scale-x-100"
+            >
+              {l.label}
             </a>
           ))}
         </nav>
@@ -41,8 +52,8 @@ export default function Header() {
         <div className="mx-5 rounded-3xl border border-white/10 bg-[#1a0c0c]/95 p-6 backdrop-blur-md sm:mx-8 lg:hidden">
           <nav className="flex flex-col gap-5">
             {navLinks.map((l) => (
-              <a key={l} href="#" onClick={() => setOpen(false)} className="text-lg text-white">
-                {l}
+              <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="text-lg text-white">
+                {l.label}
               </a>
             ))}
           </nav>

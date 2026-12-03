@@ -1,6 +1,7 @@
 import FeatureItem from '../components/FeatureItem'
 import JoinButton from '../components/JoinButton'
 import { icons } from '../assets/icons'
+import { reveal } from '../lib/reveal'
 
 const intentions = [
   {
@@ -38,9 +39,10 @@ const dropdown = [
   { label: 'Hookup', badge: icons.badgeHookupMd },
 ]
 
-function IntentionCircle({ item }: { item: (typeof intentions)[number] }) {
+function IntentionCircle({ item, index }: { item: (typeof intentions)[number]; index: number }) {
   return (
     <div
+      {...reveal('zoom', 150 + index * 150)}
       className={`relative mx-auto flex size-[320px] shrink-0 flex-col items-center rounded-full bg-white pt-10 sm:size-[446px] sm:pt-[60px] lg:absolute lg:mx-0 ${item.pos}`}
     >
       <img src={item.badge} alt="" className="size-16 sm:size-20" />
@@ -56,7 +58,7 @@ export default function Intentions() {
   return (
     <section className="relative overflow-hidden bg-accent">
       <div className="relative mx-auto flex max-w-[1920px] flex-col gap-12 px-5 py-20 sm:px-8 lg:block lg:h-[1282px] lg:px-[160px] lg:py-[145px]">
-        <div className="flex max-w-[716px] flex-col items-start gap-[30px]">
+        <div {...reveal()} className="flex max-w-[716px] flex-col items-start gap-[30px]">
           <div className="flex flex-col gap-4">
             <h2 className="text-[40px] font-[860] leading-[1.2] sm:text-[64px]">Date the way you like</h2>
             <p className="text-lg leading-7 lg:text-[24px] lg:leading-8">
@@ -68,13 +70,13 @@ export default function Intentions() {
         </div>
 
         {/* Phone + intention dropdown */}
-        <div className="relative mx-auto h-[620px] w-[300px] sm:h-[820px] sm:w-[388px] lg:absolute lg:left-[208px] lg:top-[437px] lg:mx-0 lg:h-[820px] lg:w-[388px]">
+        <div {...reveal('left', 100)} className="relative mx-auto h-[620px] w-[300px] sm:h-[820px] sm:w-[388px] lg:absolute lg:left-[208px] lg:top-[437px] lg:mx-0 lg:h-[820px] lg:w-[388px]">
           <img
             src="/images/intentions-phone.webp"
             alt="Connect Me app map screen"
             className="absolute left-[10px] top-[10px] h-[600px] w-[280px] rounded-[48px] object-cover ring-[10px] ring-snow sm:h-[800px] sm:w-[368.47px] sm:rounded-[60px]"
           />
-          <div className="absolute -left-4 top-[130px] flex w-[230px] flex-col gap-[19.2px] overflow-hidden rounded-[36px] border-[1.2px] border-white/[0.04] bg-[#1a1a1a]/60 p-6 shadow-[0_0_72px_rgba(0,0,0,0.5)] backdrop-blur-[12px] sm:-left-[108px] sm:top-[169px] sm:w-[261.6px]">
+          <div className="absolute -left-4 top-[130px] flex w-[230px] flex-col gap-[19.2px] overflow-hidden animate-float rounded-[36px] border-[1.2px] border-white/[0.04] bg-[#1a1a1a]/60 p-6 shadow-[0_0_72px_rgba(0,0,0,0.5)] backdrop-blur-[12px] sm:-left-[108px] sm:top-[169px] sm:w-[261.6px]">
             <p className="text-[16.8px] leading-[1.2] text-snow/50">My Intention</p>
             {dropdown.map((d) => (
               <div key={d.label} className="flex items-center justify-between gap-3">
@@ -89,15 +91,15 @@ export default function Intentions() {
         </div>
 
         <div className="flex flex-col gap-8 lg:contents">
-          {intentions.map((i) => (
-            <IntentionCircle key={i.key} item={i} />
+          {intentions.map((i, n) => (
+            <IntentionCircle key={i.key} item={i} index={n} />
           ))}
         </div>
 
         <ul className="flex flex-col gap-5 lg:absolute lg:left-[745px] lg:top-[995px] lg:w-[525px]">
-          <FeatureItem icon={icons.magnifyingGlass}>Find people by their intentions</FeatureItem>
-          <FeatureItem icon={icons.eyes}>Others can see your intentions</FeatureItem>
-          <FeatureItem icon={icons.swap}>Change your intention directly from home</FeatureItem>
+          <FeatureItem icon={icons.magnifyingGlass} {...reveal('up', 100)}>Find people by their intentions</FeatureItem>
+          <FeatureItem icon={icons.eyes} {...reveal('up', 200)}>Others can see your intentions</FeatureItem>
+          <FeatureItem icon={icons.swap} {...reveal('up', 300)}>Change your intention directly from home</FeatureItem>
         </ul>
       </div>
     </section>

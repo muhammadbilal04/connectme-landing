@@ -7,6 +7,8 @@ export type Row = {
   items: { icon: string; text: string }[]
   /** image on the right side on desktop */
   reverse?: boolean
+  /** anchor id for nav links */
+  id?: string
 }
 
 export const mapRow: Row = {
@@ -33,6 +35,7 @@ export const chatRow: Row = {
 }
 
 export const safetyRow: Row = {
+  id: 'safety',
   title: 'Secure, private and safe dating',
   image: '/images/feature-safety.webp',
   alt: 'Live date status tracking',

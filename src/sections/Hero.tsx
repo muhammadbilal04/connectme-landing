@@ -1,6 +1,7 @@
 import Scaled from '../components/Scaled'
 import WaitlistForm from '../components/WaitlistForm'
 import { icons } from '../assets/icons'
+import { reveal } from '../lib/reveal'
 
 type Profile = { name: string; miles: number; bio: string }
 
@@ -38,8 +39,8 @@ function Label({ children }: { children: React.ReactNode }) {
 function ProfileCard({ p, left }: { p: Profile; left: number }) {
   return (
     <div
-      className="absolute top-[214px] h-[609px] w-[372.58px] overflow-hidden rounded-t-[42.32px] bg-[#1a1a1a]/60 outline outline-2 outline-white/20 backdrop-blur-[9px]"
-      style={{ left }}
+      className="animate-float-slow absolute top-[214px] h-[609px] w-[372.58px] overflow-hidden rounded-t-[42.32px] bg-[#1a1a1a]/60 outline outline-2 outline-white/20 backdrop-blur-[9px]"
+      style={{ left, animationDelay: `${left ? -3.5 : 0}s` }}
     >
       <div
         className="absolute left-0 top-[25.61px] flex w-[373.23px] flex-col gap-[27.85px] px-6"
@@ -126,20 +127,20 @@ export default function Hero() {
         <div className="relative z-10 flex max-w-[739px] flex-col gap-12 lg:gap-[80px]">
           <div className="flex flex-col gap-8 lg:gap-9">
             <div className="flex flex-col gap-4 lg:gap-5">
-              <h1 className="text-[44px] font-[860] leading-[1.15] sm:text-[64px] lg:text-[96px] lg:leading-[1.2]">
+              <h1 {...reveal('up', 150)} className="text-[44px] font-[860] leading-[1.15] sm:text-[64px] lg:text-[96px] lg:leading-[1.2]">
                 Stop swiping,
                 <br />
                 meet in <span className="text-accent">real life</span>
               </h1>
-              <p className="text-lg leading-7 lg:text-[24px] lg:leading-8">
+              <p {...reveal('up', 300)} className="text-lg leading-7 lg:text-[24px] lg:leading-8">
                 <strong className="font-bold">Connect Me</strong> brings dating into real life. Join the waitlist for
                 extra monthly dates and broadcasts, early access and a locked-in launch discount.
               </p>
             </div>
-            <WaitlistForm tone="light" emailWidth={340} />
+            <WaitlistForm tone="light" emailWidth={340} reveal={reveal('up', 450)} />
           </div>
 
-          <div className="flex flex-col gap-[14px]">
+          <div {...reveal('up', 600)} className="flex flex-col gap-[14px]">
             <div className="flex items-center pl-1">
               {['/images/member-1.png', '/images/member-2.png', '/images/member-3.png'].map((src, i) => (
                 <img
@@ -156,7 +157,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mt-14 lg:absolute lg:left-[952px] lg:top-[190px] lg:mt-0 lg:w-[819px]">
+        <div {...reveal('zoom', 300)} className="relative mt-14 lg:absolute lg:left-[952px] lg:top-[190px] lg:mt-0 lg:w-[819px]">
           <HeroArt />
         </div>
       </div>

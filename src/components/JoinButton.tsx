@@ -8,6 +8,7 @@ type Props = {
   storeIcons?: boolean
   /** "md" = 56px tall (nav), "lg" = 64px tall (feature rows) */
   size?: 'md' | 'lg'
+  href?: string
   className?: string
 }
 
@@ -16,10 +17,11 @@ export default function JoinButton({
   variant = 'solid',
   storeIcons = false,
   size = 'md',
+  href = '#waitlist',
   className = '',
 }: Props) {
   const base =
-    'inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[30px] px-6 font-[590] text-white transition-[filter,background-color] duration-200 lg:px-8 text-base lg:text-[20px] leading-[1.2]'
+    'inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[30px] px-6 btn-lift font-[590] text-white lg:px-8 text-base lg:text-[20px] leading-[1.2]'
   const sizes = size === 'lg' ? 'py-3.5 lg:py-5' : 'py-3 lg:py-4'
   const variants =
     variant === 'solid'
@@ -27,7 +29,7 @@ export default function JoinButton({
       : 'border border-snow hover:bg-white/10'
 
   return (
-    <a href="#" className={`${base} ${sizes} ${variants} ${className}`}>
+    <a href={href} className={`${base} ${sizes} ${variants} ${className}`}>
       <span>{label}</span>
       {storeIcons && (
         <>

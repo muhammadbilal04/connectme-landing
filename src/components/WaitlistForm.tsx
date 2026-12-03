@@ -1,10 +1,13 @@
+import type { RevealProps } from '../lib/reveal'
+
 type Props = {
   /** "light" = hero (white inputs, red button), "glass" = final CTA (translucent inputs, white button) */
   tone: 'light' | 'glass'
   emailWidth: number
+  reveal?: RevealProps
 }
 
-export default function WaitlistForm({ tone, emailWidth }: Props) {
+export default function WaitlistForm({ tone, emailWidth, reveal }: Props) {
   const input =
     tone === 'light'
       ? 'bg-snow text-ink placeholder:text-ink/50'
@@ -15,7 +18,7 @@ export default function WaitlistForm({ tone, emailWidth }: Props) {
       : 'bg-snow text-accent text-base font-bold lg:w-[240px] hover:bg-white'
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-3">
+    <form {...reveal} onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="flex flex-col gap-3 sm:shrink-0" style={{ ['--w' as string]: `${emailWidth}px` }}>
           <span className="text-base font-[590] leading-[1.2] text-snow">Email address</span>
@@ -35,7 +38,7 @@ export default function WaitlistForm({ tone, emailWidth }: Props) {
         </label>
         <button
           type="submit"
-          className={`mt-2 h-14 shrink-0 rounded-[32px] leading-[1.2] transition-[filter,background-color] sm:mt-0 lg:h-16 ${button}`}
+          className={`mt-2 h-14 shrink-0 rounded-[32px] btn-lift leading-[1.2] sm:mt-0 lg:h-16 ${button}`}
         >
           Join the waitlist
         </button>

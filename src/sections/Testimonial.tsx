@@ -1,5 +1,6 @@
 import { icons } from '../assets/icons'
 import FeatureRow from '../components/FeatureRow'
+import { reveal } from '../lib/reveal'
 import { privacyRow, verifiedRow } from './featureRows'
 
 export default function Testimonial() {
@@ -7,7 +8,7 @@ export default function Testimonial() {
     <>
       <section className="bg-maroon">
         <div className="mx-auto flex max-w-[1920px] flex-col gap-10 px-5 pt-20 sm:px-8 lg:h-[817px] lg:flex-row lg:items-center lg:gap-[145px] lg:px-[160px] lg:pt-0">
-          <div className="flex flex-col items-start gap-10 lg:w-[790px] lg:shrink-0 lg:gap-[60px]">
+          <div {...reveal()} className="flex flex-col items-start gap-10 lg:w-[790px] lg:shrink-0 lg:gap-[60px]">
             <div className="flex flex-col gap-6 lg:gap-[30px]">
               <div className="flex flex-col gap-4 lg:gap-5">
                 <img src={icons.quotes} alt="" className="size-14 lg:size-20" />
@@ -20,12 +21,12 @@ export default function Testimonial() {
             </div>
             <a
               href="#"
-              className="inline-flex items-center rounded-[30px] bg-brand-b px-8 py-3 text-base font-[590] leading-[1.2] transition-[filter] hover:brightness-110 lg:py-4 lg:text-[20px]"
+              className="inline-flex items-center rounded-[30px] bg-brand-b px-8 py-3 text-base font-[590] btn-lift leading-[1.2] hover:brightness-110 lg:py-4 lg:text-[20px]"
             >
               Read More Stories
             </a>
           </div>
-          <div className="relative mx-auto w-full max-w-[665px] lg:h-[817px] lg:w-[665px] lg:shrink-0">
+          <div {...reveal('right', 150)} className="relative mx-auto w-full max-w-[665px] lg:h-[817px] lg:w-[665px] lg:shrink-0">
             <img
               src="/images/testimonial-couple.webp"
               alt="Lucia and Jason embracing"
